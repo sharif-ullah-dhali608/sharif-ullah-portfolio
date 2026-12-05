@@ -16,7 +16,7 @@ Open `index.html` in a browser, or serve this folder with a local static server.
 
 ## GitHub Pages
 
-The `main` branch is configured to deploy through `.github/workflows/pages.yml`. In the repository settings, set **Settings > Pages > Build and deployment > Source** to **GitHub Actions** for the first deployment.
+The `main` branch deploys automatically through `.github/workflows/pages.yml` after each push. For the first deployment, set **Settings > Pages > Build and deployment > Source** to **GitHub Actions**. Check the repository's **Actions** tab to see deployment progress.
 
 The site URL is <https://sharif-ullah-dhali608.github.io/sharif-ullah-portfolio/>.
 
