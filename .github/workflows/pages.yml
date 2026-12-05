@@ -33,6 +33,7 @@ jobs:
             index.html
             style.css
             script.js
+            favicon.svg
             Images
             .nojekyll
       - name: Deploy site
