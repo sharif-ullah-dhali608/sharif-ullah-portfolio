@@ -1550,6 +1550,76 @@ body.project-modal-open {
     outline-offset: 4px;
 }
 
+.form-toast {
+    position: fixed;
+    right: 2.4rem;
+    bottom: 2.4rem;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    width: max-content;
+    max-width: min(42rem, calc(100vw - 4.8rem));
+    padding: 1.6rem 2rem;
+    border: 1px solid rgba(0, 255, 255, .35);
+    border-left: .4rem solid var(--h3-text-color);
+    border-radius: 1rem;
+    background: var(--second-bg-color);
+    color: var(--text-bg-color);
+    box-shadow: 0 1.2rem 3.2rem rgba(0, 0, 0, .35), 0 0 1.8rem rgba(0, 255, 255, .14);
+    line-height: 1.5;
+    opacity: 0;
+    transform: translateY(1.2rem);
+    visibility: hidden;
+    transition: opacity .25s ease, transform .25s ease, visibility .25s ease;
+}
+
+.form-toast[hidden] {
+    display: none;
+}
+
+.form-toast.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    visibility: visible;
+}
+
+.form-toast__icon {
+    display: grid;
+    flex: 0 0 2.6rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(0, 255, 255, .14);
+    color: var(--h3-text-color);
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.form-toast__icon::before {
+    content: '✓';
+}
+
+.form-toast__message {
+    overflow-wrap: anywhere;
+    font-size: 1.4rem;
+}
+
+.form-toast[data-state="error"] {
+    border-color: rgba(255, 107, 107, .45);
+    border-left-color: #ff6b6b;
+}
+
+.form-toast[data-state="error"] .form-toast__icon {
+    background: rgba(255, 107, 107, .14);
+    color: #ff8585;
+}
+
+.form-toast[data-state="error"] .form-toast__icon::before {
+    content: '!';
+}
+
 /* ==================== FOOTER (--second-bg-color) ==================== */
 .footer {
     display: flex;
@@ -1829,6 +1899,10 @@ body.project-modal-open {
 @media (prefers-reduced-motion: reduce) {
     .home-video {
         display: none;
+    }
+
+    .form-toast {
+        transition-duration: .01ms !important;
     }
 
     .floating-badge {

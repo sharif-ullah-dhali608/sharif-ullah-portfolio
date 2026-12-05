@@ -796,7 +796,7 @@
         <section class="contact" id="contact">
         <h2 class="heading">Contact <span>Me</span></h2>
 
-            <form action="https://formspree.io/f/xeakqojq" method="POST">
+            <form id="contact-form" action="https://formspree.io/f/xeakqojq" method="POST">
                 <input type="hidden" name="_subject" value="New portfolio contact form submission">
                 <div class="input-box">
                     <div class="input-field">
@@ -829,6 +829,11 @@
                     <button type="submit" class="btn">Submit</button>
                 </div>
             </form>
+
+            <div class="form-toast" id="form-toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+                <span class="form-toast__icon" aria-hidden="true"></span>
+                <span class="form-toast__message"></span>
+            </div>
         </section>
 
         <!-- Footer Design -->

@@ -276,6 +276,59 @@ document.addEventListener('keydown', event => {
     }
 });
 
+const contactForm = document.querySelector('#contact-form');
+const contactToast = document.querySelector('#form-toast');
+const contactToastMessage = contactToast.querySelector('.form-toast__message');
+const contactSubmitButton = contactForm.querySelector('button[type="submit"]');
+let contactToastTimer;
+let contactToastHideTimer;
+
+const showContactToast = (message, state) => {
+    window.clearTimeout(contactToastTimer);
+    window.clearTimeout(contactToastHideTimer);
+    contactToastMessage.textContent = message;
+    contactToast.dataset.state = state;
+    contactToast.hidden = false;
+    window.requestAnimationFrame(() => contactToast.classList.add('is-visible'));
+
+    contactToastTimer = window.setTimeout(() => {
+        contactToast.classList.remove('is-visible');
+        contactToastHideTimer = window.setTimeout(() => {
+            contactToast.hidden = true;
+        }, 250);
+    }, 5000);
+};
+
+contactForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    contactSubmitButton.disabled = true;
+    contactSubmitButton.setAttribute('aria-busy', 'true');
+    contactSubmitButton.textContent = 'Sending...';
+
+    try {
+        const response = await fetch(contactForm.action, {
+            method: contactForm.method,
+            body: new FormData(contactForm),
+            headers: { Accept: 'application/json' }
+        });
+
+        if (!response.ok) {
+            showContactToast('Your message could not be sent. Please try again later.', 'error');
+            return;
+        }
+
+        contactForm.reset();
+        showContactToast('Thanks! Your message was sent successfully.', 'success');
+    } catch (error) {
+        console.error('Contact form submission failed:', error);
+        showContactToast('Could not send your message. Check your connection and try again.', 'error');
+    } finally {
+        contactSubmitButton.disabled = false;
+        contactSubmitButton.removeAttribute('aria-busy');
+        contactSubmitButton.textContent = 'Submit';
+    }
+});
+
 const revealCards = document.querySelectorAll('.service-card, .port-box');
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
