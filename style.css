@@ -1453,14 +1453,34 @@ body.project-modal-open {
     padding: 1.5rem;
     font-size: 1.6rem;
     color: var(--text-bg-color);
-    background: transparent;
+    background: rgba(17, 46, 66, .58);
     border-radius: .6rem;
     border: .2rem solid var(--h3-text-color);
+    transition: background-color .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
 .contact form .input-box .input-field input::placeholder,
 .contact form .textarea-field textarea::placeholder {
     color: var(--text-bg-color);
+    opacity: .78;
+}
+
+.contact form .input-box .input-field input:focus,
+.contact form .textarea-field textarea:focus {
+    background: var(--second-bg-color);
+    border-color: var(--h3-text-color);
+    box-shadow: 0 0 0 .4rem rgba(0, 255, 255, .07), 0 0 1.8rem rgba(0, 255, 255, .14);
+}
+
+.contact form .input-box .input-field input:autofill,
+.contact form .input-box .input-field input:-webkit-autofill,
+.contact form .input-box .input-field input:-webkit-autofill:hover,
+.contact form .input-box .input-field input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text-bg-color);
+    caret-color: var(--h3-text-color);
+    border-color: var(--h3-text-color);
+    -webkit-box-shadow: 0 0 0 1000px var(--second-bg-color) inset;
+    box-shadow: 0 0 0 1000px var(--second-bg-color) inset;
 }
 
 .contact form .focus {
