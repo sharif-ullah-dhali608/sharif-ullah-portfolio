@@ -275,3 +275,37 @@ document.addEventListener('keydown', event => {
         }
     }
 });
+
+const revealCards = document.querySelectorAll('.service-card, .port-box');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if ('IntersectionObserver' in window && !prefersReducedMotion) {
+    document.documentElement.classList.add('card-reveal-ready');
+
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+
+            const card = entry.target;
+            card.classList.add('is-visible');
+            observer.unobserve(card);
+            window.setTimeout(() => card.style.removeProperty('--reveal-delay'), 900);
+        });
+    }, {
+        threshold: .12,
+        rootMargin: '0px 0px -32px 0px'
+    });
+
+    revealCards.forEach(card => {
+        const cardsInGrid = [...card.parentElement.children].filter(element =>
+            element.matches('.service-card, .port-box')
+        );
+        const columns = card.matches('.service-card') ? 3 : 2;
+        const stagger = (cardsInGrid.indexOf(card) % columns) * 90;
+
+        card.style.setProperty('--reveal-delay', `${stagger}ms`);
+        revealObserver.observe(card);
+    });
+} else {
+    revealCards.forEach(card => card.classList.add('is-visible'));
+}

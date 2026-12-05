@@ -922,6 +922,10 @@ span {
 
 .service-card {
     min-width: 0;
+    transition:
+        opacity .65s ease var(--reveal-delay, 0ms),
+        transform .65s cubic-bezier(.22, .61, .36, 1) var(--reveal-delay, 0ms),
+        filter .3s ease;
 }
 
 .service-image {
@@ -941,7 +945,12 @@ span {
 }
 
 .service-card:hover .service-image img {
-    transform: scale(1.04);
+    transform: scale(1.06);
+}
+
+.service-card:hover {
+    transform: translateY(-.6rem);
+    filter: drop-shadow(0 1.4rem 1.8rem rgba(0, 255, 255, .16));
 }
 
 .service-card h3 {
@@ -993,6 +1002,12 @@ span {
     background: var(--second-bg-color);
 }
 
+.projects .btn-box.btns {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
 .heading.title {
     font-size: 2rem;
     margin-bottom: 1rem;
@@ -1040,12 +1055,39 @@ span {
     border-radius: 1.4rem;
     overflow: hidden;
     background: var(--second-bg-color);
-    transition: transform .25s ease, border-color .25s ease;
+    transition:
+        opacity .65s ease var(--reveal-delay, 0ms),
+        transform .65s cubic-bezier(.22, .61, .36, 1) var(--reveal-delay, 0ms),
+        border-color .3s ease,
+        box-shadow .3s ease;
 }
 
 .port-box:hover {
-    transform: translateY(-.3rem);
+    transform: translateY(-.5rem) scale(1.01);
     border-color: rgba(0, 255, 255, .6);
+    box-shadow: 0 1.6rem 3.2rem rgba(0, 0, 0, .24), 0 0 2rem rgba(0, 255, 255, .12);
+}
+
+.card-reveal-ready .service-card:not(.is-visible),
+.card-reveal-ready .port-box:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(3.2rem) scale(.97);
+    visibility: hidden;
+}
+
+.card-reveal-ready .service-card.is-visible,
+.card-reveal-ready .port-box.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    visibility: visible;
+}
+
+.card-reveal-ready .service-card.is-visible:hover {
+    transform: translateY(-.6rem) scale(1.01);
+}
+
+.card-reveal-ready .port-box.is-visible:hover {
+    transform: translateY(-.5rem) scale(1.01);
 }
 
 .port-image {
@@ -1451,7 +1493,61 @@ body.project-modal-open {
 }
 
 .contact form .btn-box.btns .btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .9rem;
+    min-width: 18rem;
+    height: 5.2rem;
+    padding: 0 3rem;
+    border: 1px solid rgba(255, 255, 255, .55);
+    border-radius: 999px;
+    background: linear-gradient(120deg, #00ffff, #00c8d7 55%, #00ffff);
+    color: var(--bg-color);
+    font-size: 1.6rem;
+    font-weight: 700;
+    letter-spacing: .08rem;
     cursor: pointer;
+    isolation: isolate;
+    box-shadow: 0 0 1.8rem rgba(0, 255, 255, .28), inset 0 1px 0 rgba(255, 255, 255, .65);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.contact form .btn-box.btns .btn::before {
+    width: 0%;
+    background: var(--bg-color);
+    transform: none;
+    transition: width .4s ease-in-out;
+}
+
+.contact form .btn-box.btns .btn::after {
+    content: '→';
+    font-size: 2rem;
+    transition: transform .25s ease;
+}
+
+.contact form .btn-box.btns .btn:hover {
+    color: var(--h3-text-color);
+    transform: translateY(-2px);
+    box-shadow: 0 0 2.8rem rgba(0, 255, 255, .48), inset 0 1px 0 rgba(255, 255, 255, .75);
+}
+
+.contact form .btn-box.btns .btn:hover::before {
+    width: 100%;
+}
+
+.contact form .btn-box.btns .btn:hover::after {
+    transform: translateX(.35rem);
+}
+
+.contact form .btn-box.btns .btn:active {
+    transform: translateY(0) scale(.98);
+}
+
+.contact form .btn-box.btns .btn:focus-visible {
+    outline: 3px solid var(--text-bg-color);
+    outline-offset: 4px;
 }
 
 /* ==================== FOOTER (--second-bg-color) ==================== */
@@ -1756,5 +1852,24 @@ body.project-modal-open {
 
     .home-content .text-animate h3 span::after {
         display: none;
+    }
+
+    .service-card,
+    .service-image img,
+    .port-box,
+    .port-image img {
+        transition-duration: .01ms !important;
+    }
+
+    .service-card:hover,
+    .port-box:hover {
+        transform: none;
+        filter: none;
+        box-shadow: none;
+    }
+
+    .service-card:hover .service-image img,
+    .port-box:hover .port-image img {
+        transform: none;
     }
 }
