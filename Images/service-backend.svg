@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">REST API connecting a client, backend services, and a database</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#100b20"/><stop offset="1" stop-color="#251044"/></linearGradient>
+    <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#30205c"/><stop offset="1" stop-color="#17152f"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#11d9e8"/><stop offset="1" stop-color="#a660ff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="16"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="805" cy="450" r="290" fill="#792cff" opacity=".14" filter="url(#glow)"/>
+  <g fill="none" stroke="url(#accent)" stroke-linecap="round" stroke-width="12">
+    <path d="M390 450h250M960 450h250"/>
+    <path d="m585 405 55 45-55 45M1015 405l-55 45 55 45"/>
+  </g>
+  <g fill="#19dce8">
+    <circle cx="435" cy="450" r="10"/><circle cx="505" cy="450" r="10"/><circle cx="1095" cy="450" r="10"/><circle cx="1165" cy="450" r="10"/>
+  </g>
+  <g>
+    <rect x="125" y="300" width="270" height="300" rx="26" fill="url(#panel)" stroke="#7660a8" stroke-width="5"/>
+    <rect x="125" y="300" width="270" height="52" rx="26" fill="#362457"/>
+    <circle cx="160" cy="326" r="8" fill="#ff758d"/><circle cx="190" cy="326" r="8" fill="#ffd166"/><circle cx="220" cy="326" r="8" fill="#7cf03d"/>
+    <rect x="170" y="395" width="180" height="128" rx="14" fill="#17132b" stroke="#19dce8" stroke-width="5"/>
+    <path d="m210 435 34 27-34 27M270 490h45" fill="none" stroke="#d7ccff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="260" y="565" fill="#f3edff" font-family="Arial,sans-serif" font-size="26" text-anchor="middle">CLIENT</text>
+  </g>
+  <g>
+    <rect x="635" y="255" width="330" height="390" rx="32" fill="url(#panel)" stroke="#19dce8" stroke-width="6"/>
+    <rect x="685" y="305" width="230" height="90" rx="18" fill="#17132b" stroke="#8c62ff" stroke-width="4"/>
+    <text x="800" y="364" fill="#fff" font-family="Arial,sans-serif" font-size="35" font-weight="700" text-anchor="middle">REST API</text>
+    <rect x="685" y="430" width="230" height="56" rx="14" fill="#291b4c"/>
+    <rect x="685" y="510" width="230" height="56" rx="14" fill="#291b4c"/>
+    <circle cx="720" cy="458" r="10" fill="#7cf03d"/><circle cx="720" cy="538" r="10" fill="#19dce8"/>
+    <path d="M750 458h130M750 538h130" stroke="#d5caf2" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+    <text x="800" y="610" fill="#b9a9dc" font-family="Arial,sans-serif" font-size="23" text-anchor="middle">SERVICES</text>
+  </g>
+  <g>
+    <ellipse cx="1340" cy="350" rx="120" ry="42" fill="#38235c" stroke="#ac78ff" stroke-width="6"/>
+    <path d="M1220 350v205c0 25 54 46 120 46s120-21 120-46V350" fill="#251a43" stroke="#ac78ff" stroke-width="6"/>
+    <path d="M1220 420c0 25 54 46 120 46s120-21 120-46M1220 490c0 25 54 46 120 46s120-21 120-46" fill="none" stroke="#7655a8" stroke-width="5"/>
+    <text x="1340" y="366" fill="#fff" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle">DATABASE</text>
+  </g>
+</svg>

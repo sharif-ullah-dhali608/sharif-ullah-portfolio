@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" role="img" aria-labelledby="title">
+  <title id="title">Sharif Ullah</title>
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#00ffff"/>
+      <stop offset="1" stop-color="#7cf03d"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="5" width="54" height="54" rx="17" fill="#112e42" stroke="#00ffff" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M40 19H26a8 8 0 0 0 0 16h8a8 8 0 0 1 0 16H19" fill="none" stroke="url(#mark)" stroke-linecap="round" stroke-width="5"/>
+  <path d="m39 24 8 11-8 11" fill="none" stroke="#ededed" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <text x="72" y="34" fill="#ededed" font-family="Poppins,Arial,sans-serif" font-size="24" font-weight="700" letter-spacing="1.2">SHARIF</text>
+  <text x="74" y="52" fill="#00ffff" font-family="Poppins,Arial,sans-serif" font-size="10" font-weight="600" letter-spacing="5.6">ULLAH</text>
+</svg>

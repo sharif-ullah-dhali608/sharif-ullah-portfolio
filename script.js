@@ -1,0 +1,277 @@
+let menuIcon = document.querySelector('#menu-icon');
+let navbar = document.querySelector('.navbar');
+
+// Mobile Menu Toggle
+menuIcon.onclick = () => {
+    menuIcon.classList.toggle('bx-x');
+    navbar.classList.toggle('active');
+};
+
+// Close Mobile Menu on Link Click & Active Nav Highlight on Scroll
+let sections = document.querySelectorAll('section');
+let navLinks = document.querySelectorAll('header nav a');
+
+window.onscroll = () => {
+    sections.forEach(sec => {
+        let top = window.scrollY;
+        let offset = sec.offsetTop - 150;
+        let height = sec.offsetHeight;
+        let id = sec.getAttribute('id');
+
+        if (top >= offset && top < offset + height) {
+            navLinks.forEach(links => {
+                links.classList.remove('active');
+                let targetLink = document.querySelector('header nav a[href*=' + id + ']');
+                if (targetLink) targetLink.classList.add('active');
+            });
+        }
+    });
+
+    // Sticky Header
+    let header = document.querySelector('header');
+    header.classList.toggle('sticky', window.scrollY > 100);
+
+    // Close mobile menu when scrolling
+    menuIcon.classList.remove('bx-x');
+    navbar.classList.remove('active');
+};
+
+// Project Category Filter
+const filterButtons = document.querySelectorAll('.filter-btn');
+const projectBoxes = document.querySelectorAll('.port-box');
+
+filterButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+
+        const filterValue = button.getAttribute('data-filter');
+
+        projectBoxes.forEach(box => {
+            const categories = box.getAttribute('data-category');
+            if (filterValue === 'all' || categories.includes(filterValue)) {
+                box.style.display = 'block';
+            } else {
+                box.style.display = 'none';
+            }
+        });
+    });
+});
+
+const posGallery = [
+    {
+        src: 'Images/poss.png',
+        alt: 'Velocity POS sales screen with product inventory and shopping cart',
+        caption: 'Point of sale'
+    },
+    {
+        src: 'Images/pos.png',
+        alt: 'Velocity POS inventory and sales dashboard',
+        caption: 'Inventory dashboard'
+    }
+];
+const digitalHubGallery = [
+    {
+        src: 'Images/hub.png',
+        alt: 'Digital Hub Pro video player with related videos',
+        caption: 'Video player'
+    },
+    {
+        src: 'Images/digitalhub.png',
+        alt: 'Digital Hub Pro video library with categories and video cards',
+        caption: 'Video library'
+    }
+];
+const libraryGallery = [
+    {
+        src: 'Images/Librarts.png',
+        alt: 'Library book details page showing Game of Thrones and a borrow action',
+        caption: 'Book details'
+    },
+    {
+        src: 'Images/librarian.png',
+        alt: 'Librarian dashboard with library inventory and borrowing summaries',
+        caption: 'Librarian dashboard'
+    },
+    {
+        src: 'Images/library.png',
+        alt: 'Library homepage with book shelves and featured books',
+        caption: 'Library homepage'
+    }
+];
+const projectGalleryModal = document.querySelector('#project-gallery-modal');
+const projectGalleryTitle = document.querySelector('#project-gallery-title');
+const projectGalleryImage = document.querySelector('#project-gallery-image');
+const projectGalleryVideo = document.querySelector('#project-gallery-video');
+const projectGalleryCaption = document.querySelector('#project-gallery-caption');
+const projectGalleryCurrent = document.querySelector('#project-gallery-current');
+const projectGalleryStage = document.querySelector('.project-lightbox__stage');
+const projectGalleryPrevious = document.querySelector('[data-project-gallery-previous]');
+const projectGalleryNext = document.querySelector('[data-project-gallery-next]');
+const projectGalleryClose = document.querySelector('[data-close-project-gallery]');
+let activeProjectMedia = [];
+let currentProjectMedia = 0;
+let projectGalleryReturnFocus;
+
+document.querySelectorAll('.project-gallery .port-image img').forEach(image => {
+    if (image.closest('.project-image-trigger')) return;
+
+    const trigger = document.createElement('button');
+    trigger.className = 'project-image-trigger';
+    trigger.type = 'button';
+    trigger.dataset.openProjectGallery = '';
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', 'project-gallery-modal');
+    const projectCard = image.closest('.port-box');
+    const projectTitle = projectCard.querySelector('h1').textContent.trim();
+    const actionLabel = ['digitalhub', 'library'].includes(projectCard.dataset.galleryType) ? 'View screenshots' : 'View image';
+    trigger.setAttribute('aria-label', `${actionLabel} for ${projectTitle}`);
+
+    const action = document.createElement('span');
+    action.className = 'project-image-action';
+    action.innerHTML = `${actionLabel} <i class="bx bx-expand-alt" aria-hidden="true"></i>`;
+
+    image.parentElement.replaceChild(trigger, image);
+    trigger.append(image, action);
+});
+
+document.querySelectorAll('.project-gallery .port-image video').forEach(video => {
+    const trigger = document.createElement('button');
+    trigger.className = 'project-video-trigger';
+    trigger.type = 'button';
+    trigger.dataset.openProjectVideo = '';
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', 'project-gallery-modal');
+    trigger.setAttribute('aria-label', `Open ${video.getAttribute('aria-label') || 'project video'} in a larger player`);
+    trigger.innerHTML = 'Play preview <i class="bx bx-expand-alt" aria-hidden="true"></i>';
+    video.parentElement.append(trigger);
+});
+
+const renderProjectMedia = () => {
+    const media = activeProjectMedia[currentProjectMedia];
+    projectGalleryImage.hidden = media.type !== 'image';
+    projectGalleryVideo.hidden = media.type !== 'video';
+
+    if (media.type === 'image') {
+        projectGalleryVideo.pause();
+        projectGalleryVideo.removeAttribute('src');
+        projectGalleryVideo.load();
+        projectGalleryImage.src = media.src;
+        projectGalleryImage.alt = media.alt;
+    } else {
+        projectGalleryImage.removeAttribute('src');
+        projectGalleryVideo.src = media.src;
+        projectGalleryVideo.load();
+    }
+
+    projectGalleryTitle.textContent = media.title;
+    projectGalleryCaption.textContent = media.caption;
+    projectGalleryCurrent.textContent = String(currentProjectMedia + 1);
+    projectGalleryPrevious.hidden = activeProjectMedia.length < 2;
+    projectGalleryNext.hidden = activeProjectMedia.length < 2;
+    projectGalleryStage.classList.toggle('single-media', activeProjectMedia.length < 2);
+    projectGalleryModal.querySelector('.project-lightbox__count').hidden = activeProjectMedia.length < 2;
+};
+
+const openProjectGallery = (trigger, mediaItems, title) => {
+    projectGalleryReturnFocus = trigger;
+    activeProjectMedia = mediaItems.map(media => ({
+        ...media,
+        type: media.type || 'image',
+        title,
+        caption: media.caption || title
+    }));
+    currentProjectMedia = 0;
+    renderProjectMedia();
+    projectGalleryModal.hidden = false;
+    projectGalleryModal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('project-modal-open');
+    projectGalleryClose.focus();
+};
+
+const closeProjectGallery = () => {
+    projectGalleryVideo.pause();
+    projectGalleryVideo.removeAttribute('src');
+    projectGalleryVideo.load();
+    projectGalleryModal.hidden = true;
+    projectGalleryModal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('project-modal-open');
+    projectGalleryReturnFocus.focus();
+};
+
+document.querySelectorAll('[data-open-project-gallery]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+        const card = trigger.closest('.port-box');
+        const galleryType = trigger.dataset.galleryType || card.dataset.galleryType;
+
+        if (galleryType === 'pos') {
+            openProjectGallery(trigger, posGallery, 'Velocity POS Screenshots');
+            return;
+        }
+
+        if (galleryType === 'digitalhub') {
+            openProjectGallery(trigger, digitalHubGallery, 'Digital Hub Pro Screenshots');
+            return;
+        }
+
+        if (galleryType === 'library') {
+            openProjectGallery(trigger, libraryGallery, 'Library Management System Screenshots');
+            return;
+        }
+
+        const image = trigger.querySelector('img');
+        openProjectGallery(trigger, [{
+            type: 'image',
+            src: image.currentSrc || image.src,
+            alt: image.alt
+        }], card.querySelector('h1').textContent.trim());
+    });
+});
+
+document.querySelectorAll('[data-open-project-video]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+        const card = trigger.closest('.port-box');
+        const video = card.querySelector('.port-image video');
+        openProjectGallery(trigger, [{
+            type: 'video',
+            src: video.querySelector('source').src
+        }], card.querySelector('h1').textContent.trim());
+    });
+});
+
+const changeProjectMedia = direction => {
+    currentProjectMedia = (currentProjectMedia + activeProjectMedia.length + direction) % activeProjectMedia.length;
+    renderProjectMedia();
+};
+
+projectGalleryClose.addEventListener('click', closeProjectGallery);
+projectGalleryPrevious.addEventListener('click', () => changeProjectMedia(-1));
+projectGalleryNext.addEventListener('click', () => changeProjectMedia(1));
+
+projectGalleryModal.addEventListener('click', event => {
+    if (event.target === projectGalleryModal) closeProjectGallery();
+});
+
+document.addEventListener('keydown', event => {
+    if (projectGalleryModal.hidden) return;
+
+    if (event.key === 'Escape') {
+        closeProjectGallery();
+    } else if (event.key === 'ArrowLeft' && activeProjectMedia.length > 1) {
+        changeProjectMedia(-1);
+    } else if (event.key === 'ArrowRight' && activeProjectMedia.length > 1) {
+        changeProjectMedia(1);
+    } else if (event.key === 'Tab') {
+        const focusableElements = [...projectGalleryModal.querySelectorAll('button:not([disabled])')].filter(button => !button.hidden);
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+            event.preventDefault();
+            lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+            event.preventDefault();
+            firstElement.focus();
+        }
+    }
+});

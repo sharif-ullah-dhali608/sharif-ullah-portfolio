@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">Software testing dashboard with passing test checks</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#100b20"/><stop offset="1" stop-color="#251044"/></linearGradient>
+    <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#30205c"/><stop offset="1" stop-color="#17152f"/></linearGradient>
+    <linearGradient id="cyan"><stop stop-color="#19dce8"/><stop offset="1" stop-color="#8f6bff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="15"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="800" cy="455" r="310" fill="#5a35ff" opacity=".14" filter="url(#glow)"/>
+  <rect x="270" y="175" width="1060" height="550" rx="34" fill="url(#panel)" stroke="#765eaa" stroke-width="6"/>
+  <path d="M270 250h1060" stroke="#765eaa" stroke-width="5"/>
+  <circle cx="320" cy="213" r="10" fill="#ff758d"/><circle cx="355" cy="213" r="10" fill="#ffd166"/><circle cx="390" cy="213" r="10" fill="#7cf03d"/>
+  <text x="420" y="222" fill="#e9e1ff" font-family="Arial,sans-serif" font-size="26" font-weight="700">QUALITY CHECKS</text>
+  <g>
+    <rect x="335" y="300" width="410" height="340" rx="22" fill="#17132b" stroke="#5d4c82" stroke-width="4"/>
+    <text x="380" y="355" fill="#fff" font-family="Arial,sans-serif" font-size="28" font-weight="700">TEST SUITE</text>
+    <g fill="#bdb0dc" font-family="Arial,sans-serif" font-size="24">
+      <text x="430" y="430">Unit tests</text><text x="430" y="505">API tests</text><text x="430" y="580">Regression</text>
+    </g>
+    <g fill="none" stroke="#7cf03d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m375 418 12 13 24-29M375 493l12 13 24-29M375 568l12 13 24-29"/>
+    </g>
+  </g>
+  <g>
+    <circle cx="1035" cy="465" r="155" fill="#17132b" stroke="url(#cyan)" stroke-width="12"/>
+    <circle cx="1035" cy="465" r="118" fill="#20183c" stroke="#5b4483" stroke-width="4"/>
+    <path d="m970 464 45 47 93-112" fill="none" stroke="#7cf03d" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1035" y="675" fill="#d9ceef" font-family="Arial,sans-serif" font-size="28" font-weight="700" text-anchor="middle">ALL TESTS PASSED</text>
+  </g>
+</svg>

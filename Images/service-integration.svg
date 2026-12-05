@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">Database and application connected through integration services</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#100b20"/><stop offset="1" stop-color="#251044"/></linearGradient>
+    <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#30205c"/><stop offset="1" stop-color="#17152f"/></linearGradient>
+    <linearGradient id="line"><stop stop-color="#19dce8"/><stop offset="1" stop-color="#a35cff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="17"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="800" cy="450" r="300" fill="#633aff" opacity=".16" filter="url(#glow)"/>
+  <g fill="none" stroke="url(#line)" stroke-width="12" stroke-linecap="round">
+    <path d="M465 450h240M895 450h240"/>
+    <path d="m650 405 55 45-55 45M950 405l-55 45 55 45"/>
+  </g>
+  <g>
+    <ellipse cx="330" cy="340" rx="145" ry="52" fill="#38235c" stroke="#a35cff" stroke-width="6"/>
+    <path d="M185 340v230c0 29 65 52 145 52s145-23 145-52V340" fill="#24183f" stroke="#a35cff" stroke-width="6"/>
+    <path d="M185 415c0 29 65 52 145 52s145-23 145-52M185 490c0 29 65 52 145 52s145-23 145-52" fill="none" stroke="#74549f" stroke-width="5"/>
+    <text x="330" y="359" fill="#fff" font-family="Arial,sans-serif" font-size="27" font-weight="700" text-anchor="middle">DATABASE</text>
+  </g>
+  <g>
+    <rect x="700" y="285" width="200" height="330" rx="35" fill="url(#panel)" stroke="#19dce8" stroke-width="7"/>
+    <circle cx="800" cy="365" r="37" fill="#24193f" stroke="#7cf03d" stroke-width="5"/>
+    <path d="M780 365h40M800 345v40" stroke="#7cf03d" stroke-width="7" stroke-linecap="round"/>
+    <rect x="740" y="435" width="120" height="15" rx="7" fill="#d7cdea"/>
+    <rect x="740" y="475" width="90" height="12" rx="6" fill="#9487ad"/>
+    <rect x="740" y="525" width="120" height="42" rx="12" fill="#38285c"/>
+    <text x="800" y="590" fill="#c6b8e3" font-family="Arial,sans-serif" font-size="18" font-weight="700" text-anchor="middle">INTEGRATION</text>
+  </g>
+  <g>
+    <rect x="1135" y="295" width="285" height="315" rx="25" fill="url(#panel)" stroke="#8065b2" stroke-width="5"/>
+    <path d="M1135 360h285" stroke="#8065b2" stroke-width="4"/>
+    <circle cx="1172" cy="328" r="8" fill="#ff758d"/><circle cx="1200" cy="328" r="8" fill="#ffd166"/><circle cx="1228" cy="328" r="8" fill="#7cf03d"/>
+    <rect x="1180" y="400" width="195" height="70" rx="15" fill="#211a3d" stroke="#a35cff" stroke-width="4"/>
+    <rect x="1180" y="495" width="195" height="70" rx="15" fill="#211a3d" stroke="#19dce8" stroke-width="4"/>
+    <path d="M1210 435h130M1210 530h130" stroke="#d3c8e8" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <circle cx="580" cy="450" r="16" fill="#7cf03d"/><circle cx="1020" cy="450" r="16" fill="#7cf03d"/>
+</svg>

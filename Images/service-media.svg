@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">Digital video player and automated media publishing workflow</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#100b20"/><stop offset="1" stop-color="#251044"/></linearGradient>
+    <linearGradient id="panel" x2="1" y2="1"><stop stop-color="#38235f"/><stop offset="1" stop-color="#17152f"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#19dce8"/><stop offset="1" stop-color="#aa59ff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="800" cy="455" r="320" fill="#853bff" opacity=".15" filter="url(#glow)"/>
+  <rect x="240" y="195" width="850" height="500" rx="32" fill="url(#panel)" stroke="#765eaa" stroke-width="6"/>
+  <path d="M240 275h850" stroke="#765eaa" stroke-width="5"/>
+  <circle cx="292" cy="235" r="10" fill="#ff758d"/><circle cx="327" cy="235" r="10" fill="#ffd166"/><circle cx="362" cy="235" r="10" fill="#7cf03d"/>
+  <rect x="295" y="325" width="740" height="320" rx="22" fill="#111025" stroke="#3b2b62" stroke-width="4"/>
+  <path d="m610 400 190 85-190 85z" fill="url(#accent)"/>
+  <rect x="340" y="675" width="600" height="16" rx="8" fill="#49396e"/>
+  <rect x="340" y="675" width="355" height="16" rx="8" fill="#19dce8"/>
+  <circle cx="695" cy="683" r="16" fill="#fff"/>
+  <g>
+    <rect x="1160" y="280" width="250" height="160" rx="22" fill="url(#panel)" stroke="#a25cff" stroke-width="5"/>
+    <rect x="1195" y="315" width="80" height="70" rx="14" fill="#1a1838"/>
+    <path d="m1222 330 38 20-38 20z" fill="#19dce8"/>
+    <path d="M1300 325h72M1300 355h55M1300 385h65" stroke="#c8bce4" stroke-width="8" stroke-linecap="round"/>
+    <rect x="1160" y="485" width="250" height="160" rx="22" fill="url(#panel)" stroke="#19dce8" stroke-width="5"/>
+    <circle cx="1235" cy="565" r="38" fill="#261b49" stroke="#7cf03d" stroke-width="5"/>
+    <path d="m1223 565 9 10 18-22" fill="none" stroke="#7cf03d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1295 535h75M1295 565h55M1295 595h65" stroke="#c8bce4" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <path d="M1090 450h65M1115 430l40 20-40 20" fill="none" stroke="url(#accent)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

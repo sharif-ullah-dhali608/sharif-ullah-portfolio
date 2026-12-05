@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title">
+  <title id="title">Cross-platform mobile app interface on a smartphone</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#100b20"/><stop offset="1" stop-color="#251044"/></linearGradient>
+    <linearGradient id="phone" x2="1" y2="1"><stop stop-color="#44236f"/><stop offset="1" stop-color="#17152f"/></linearGradient>
+    <linearGradient id="accent"><stop stop-color="#19dce8"/><stop offset="1" stop-color="#ad5cff"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="800" cy="450" r="320" fill="#723cff" opacity=".16" filter="url(#glow)"/>
+  <g fill="none" stroke="url(#accent)" stroke-width="10" stroke-linecap="round">
+    <path d="M470 450h170M960 450h170M800 150v-50M800 750v55"/>
+    <path d="m585 410 55 40-55 40M1015 410l-55 40 55 40"/>
+  </g>
+  <g fill="#7cf03d">
+    <circle cx="470" cy="450" r="15"/><circle cx="1130" cy="450" r="15"/><circle cx="800" cy="100" r="15"/><circle cx="800" cy="805" r="15"/>
+  </g>
+  <g>
+    <rect x="640" y="115" width="320" height="670" rx="54" fill="url(#phone)" stroke="url(#accent)" stroke-width="8"/>
+    <rect x="665" y="175" width="270" height="550" rx="34" fill="#121027" stroke="#594080" stroke-width="4"/>
+    <rect x="748" y="137" width="104" height="12" rx="6" fill="#bba9d8"/>
+    <rect x="700" y="215" width="200" height="100" rx="20" fill="url(#accent)"/>
+    <circle cx="750" cy="264" r="25" fill="#f3edff" opacity=".9"/>
+    <path d="M795 250h78M795 276h55" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+    <rect x="700" y="345" width="90" height="105" rx="18" fill="#292049" stroke="#7255a6" stroke-width="3"/>
+    <rect x="810" y="345" width="90" height="105" rx="18" fill="#292049" stroke="#7255a6" stroke-width="3"/>
+    <circle cx="745" cy="390" r="18" fill="#19dce8"/><path d="M720 425h50" stroke="#cfc3e6" stroke-width="7" stroke-linecap="round"/>
+    <rect x="830" y="372" width="50" height="36" rx="8" fill="#a35cff"/><path d="M825 425h60" stroke="#cfc3e6" stroke-width="7" stroke-linecap="round"/>
+    <rect x="700" y="480" width="200" height="105" rx="18" fill="#292049"/>
+    <circle cx="744" cy="532" r="27" fill="#34265a" stroke="#7cf03d" stroke-width="4"/>
+    <path d="m733 532 9 10 17-22M790 515h80M790 540h64M790 565h74" fill="none" stroke="#d8cee9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="700" y="615" width="200" height="62" rx="20" fill="#39245f" stroke="#a35cff" stroke-width="3"/>
+    <text x="800" y="655" fill="#fff" font-family="Arial,sans-serif" font-size="24" font-weight="700" text-anchor="middle">MOBILE APP</text>
+  </g>
+  <g>
+    <rect x="235" y="330" width="235" height="235" rx="32" fill="#211a3d" stroke="#8262bd" stroke-width="5"/>
+    <path d="M300 415h105M300 450h75" stroke="#d8cee9" stroke-width="10" stroke-linecap="round"/>
+    <path d="m320 495 36 36 65-77" fill="none" stroke="#7cf03d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="352" y="610" fill="#e8e1ff" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">ANDROID</text>
+  </g>
+  <g>
+    <rect x="1130" y="330" width="235" height="235" rx="32" fill="#211a3d" stroke="#19dce8" stroke-width="5"/>
+    <path d="M1195 415h105M1195 450h75" stroke="#d8cee9" stroke-width="10" stroke-linecap="round"/>
+    <path d="m1215 495 36 36 65-77" fill="none" stroke="#7cf03d" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="1247" y="610" fill="#e8e1ff" font-family="Arial,sans-serif" font-size="23" font-weight="700" text-anchor="middle">CROSS-PLATFORM</text>
+  </g>
+</svg>
