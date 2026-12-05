@@ -14,6 +14,12 @@ A responsive personal portfolio highlighting Sharif Ullah's software development
 
 Open `index.html` in a browser, or serve this folder with a local static server. In VS Code, the Live Server extension is also supported.
 
+## GitHub Pages
+
+The `main` branch is configured to deploy through `.github/workflows/pages.yml`. In the repository settings, set **Settings > Pages > Build and deployment > Source** to **GitHub Actions** for the first deployment.
+
+The site URL is <https://sharif-ullah-dhali608.github.io/sharif-ullah-portfolio/>.
+
 ## Tech
 
 HTML, CSS, and vanilla JavaScript. Boxicons are loaded from their CDN.
