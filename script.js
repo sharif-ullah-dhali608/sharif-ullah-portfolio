@@ -58,6 +58,83 @@ filterButtons.forEach(button => {
     });
 });
 
+const csmGallery = [
+    {
+        src: 'Images/csm4.png',
+        alt: 'Canteen Stock Management System PWA installed as a standalone macOS desktop app with Dock icon',
+        caption: 'PWA Installed on macOS — Standalone app window & Dock icon'
+    },
+    {
+        src: 'Images/csm11.png',
+        alt: 'Canteen Stock Management System macOS desktop PWA showing the Dashboard Overview without browser chrome',
+        caption: 'macOS Desktop PWA — Dashboard overview (standalone window)'
+    },
+    {
+        src: 'Images/csm10.png',
+        alt: 'Canteen Stock Management System macOS desktop PWA showing multi-unit stock balances and movements',
+        caption: 'macOS Desktop PWA — Live stock & multi-unit movement balances'
+    },
+    {
+        src: 'Images/csm 12.png',
+        alt: 'Canteen Stock Management System macOS desktop PWA Record Stock-In modal',
+        caption: 'macOS Desktop PWA — Record Stock-In modal'
+    },
+    {
+        src: 'Images/csm13.png',
+        alt: 'Canteen Stock Management System macOS desktop PWA Record Stock-Out and Loss modal',
+        caption: 'macOS Desktop PWA — Record Stock-Out / Loss modal'
+    },
+    {
+        src: 'Images/csm9.png',
+        alt: 'Canteen Stock Management System installed PWA launcher icon named CSM',
+        caption: 'Installed PWA App Icon — macOS / Desktop shortcut'
+    },
+    {
+        src: 'Images/csm14.jpeg',
+        alt: 'Canteen Stock Management System Android PWA native splash screen',
+        caption: 'Android PWA — Native app splash screen on mobile'
+    },
+    {
+        src: 'Images/csm15.jpeg',
+        alt: 'Canteen Stock Management System Android PWA mobile dashboard with bottom navigation bar',
+        caption: 'Android PWA — Mobile dashboard with bottom navigation'
+    },
+    {
+        src: 'Images/csm1.png',
+        alt: 'Canteen Stock Management System web app dashboard with Install App button',
+        caption: 'Web Browser — Dashboard overview with Install App prompt'
+    },
+    {
+        src: 'Images/csm2.png',
+        alt: 'Canteen Stock Management System inventory product catalog and SKU table',
+        caption: 'Web Browser — Inventory product catalog & SKU management'
+    },
+    {
+        src: 'Images/csm3.png',
+        alt: 'Canteen Stock Management System inventory and financial reports with CSV and PDF export',
+        caption: 'Web Browser — Inventory & financial reports with CSV / PDF export'
+    },
+    {
+        src: 'Images/csm8.png',
+        alt: 'Canteen Stock Management System daily cash and sales opening and closing handover ledger',
+        caption: 'Web Browser — Daily cash & sales handover ledger'
+    },
+    {
+        src: 'Images/csm5.png',
+        alt: 'Canteen Stock Management System role-based user group permissions modal',
+        caption: 'Web Browser — Role-based user group permissions'
+    },
+    {
+        src: 'Images/csm6.png',
+        alt: 'Canteen Stock Management System staff directory and user creation page',
+        caption: 'Web Browser — Staff directory & user management'
+    },
+    {
+        src: 'Images/csm7.png',
+        alt: 'Canteen Stock Management System account settings and recent audit logs',
+        caption: 'Web Browser — Account settings & recent audit logs'
+    }
+];
 const posGallery = [
     {
         src: 'Images/poss.png',
@@ -105,6 +182,7 @@ const projectGalleryImage = document.querySelector('#project-gallery-image');
 const projectGalleryVideo = document.querySelector('#project-gallery-video');
 const projectGalleryCaption = document.querySelector('#project-gallery-caption');
 const projectGalleryCurrent = document.querySelector('#project-gallery-current');
+const projectGalleryTotal = document.querySelector('#project-gallery-total');
 const projectGalleryStage = document.querySelector('.project-lightbox__stage');
 const projectGalleryPrevious = document.querySelector('[data-project-gallery-previous]');
 const projectGalleryNext = document.querySelector('[data-project-gallery-next]');
@@ -124,7 +202,11 @@ document.querySelectorAll('.project-gallery .port-image img').forEach(image => {
     trigger.setAttribute('aria-controls', 'project-gallery-modal');
     const projectCard = image.closest('.port-box');
     const projectTitle = projectCard.querySelector('h1').textContent.trim();
-    const actionLabel = ['digitalhub', 'library'].includes(projectCard.dataset.galleryType) ? 'View screenshots' : 'View image';
+    const actionLabel = projectCard.dataset.galleryType === 'csm'
+        ? 'View PWA screenshots (15)'
+        : ['digitalhub', 'library'].includes(projectCard.dataset.galleryType)
+            ? 'View screenshots'
+            : 'View image';
     trigger.setAttribute('aria-label', `${actionLabel} for ${projectTitle}`);
 
     const action = document.createElement('span');
@@ -167,6 +249,9 @@ const renderProjectMedia = () => {
     projectGalleryTitle.textContent = media.title;
     projectGalleryCaption.textContent = media.caption;
     projectGalleryCurrent.textContent = String(currentProjectMedia + 1);
+    if (projectGalleryTotal) {
+        projectGalleryTotal.textContent = String(activeProjectMedia.length);
+    }
     projectGalleryPrevious.hidden = activeProjectMedia.length < 2;
     projectGalleryNext.hidden = activeProjectMedia.length < 2;
     projectGalleryStage.classList.toggle('single-media', activeProjectMedia.length < 2);
@@ -203,6 +288,11 @@ document.querySelectorAll('[data-open-project-gallery]').forEach(trigger => {
     trigger.addEventListener('click', () => {
         const card = trigger.closest('.port-box');
         const galleryType = trigger.dataset.galleryType || card.dataset.galleryType;
+
+        if (galleryType === 'csm') {
+            openProjectGallery(trigger, csmGallery, 'Canteen Stock Management System (PWA) — 15 Screenshots');
+            return;
+        }
 
         if (galleryType === 'pos') {
             openProjectGallery(trigger, posGallery, 'Velocity POS Screenshots');

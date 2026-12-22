@@ -1201,6 +1201,30 @@ span {
     font-size: 1.6rem;
 }
 
+.project-pwa-badge {
+    position: absolute;
+    top: 1.2rem;
+    left: 1.2rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem 1.1rem;
+    border: 1px solid rgba(0, 255, 255, .45);
+    border-radius: 999px;
+    background: rgba(8, 27, 41, .88);
+    color: var(--h3-text-color);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+    pointer-events: none;
+    backdrop-filter: blur(4px);
+}
+
+.project-pwa-badge i {
+    font-size: 1.4rem;
+}
+
 .port-content {
     width: 100%;
     display: flex;
